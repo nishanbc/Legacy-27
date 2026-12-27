@@ -1,1 +1,44 @@
-# Legacy-27
+# LEGACY 27 — Version 1 Foundation
+
+A mobile-first, offline-ready cricket training tracker. This is the first working foundation, not the complete advanced product.
+
+## Included now
+- Responsive mobile dashboard
+- New training session creation
+- Quick individual delivery logging
+- Delivery type, outcome, tags and optional detailed fields
+- Session history and basic totals
+- IndexedDB local storage
+- JSON full backup and restore
+- CSV delivery export
+- PWA manifest and service-worker app-shell caching
+- Ground / Analysis display toggle
+
+## Run locally
+For the service worker and installability, serve the folder over HTTPS or localhost. Opening `index.html` directly still lets you test much of the app, but PWA offline installation will not work from a `file://` URL.
+
+## Publish with GitHub Pages
+1. Create a repository named `legacy27` (or another name).
+2. Upload all files in this folder to the repository root.
+3. In repository Settings → Pages, deploy from the `main` branch and root folder.
+4. Open the published HTTPS URL in Chrome on Android.
+5. Use Chrome's menu → Add to Home screen / Install app.
+6. Create a test session, add a few deliveries, then export a JSON backup.
+
+## Data and privacy
+Records are stored in IndexedDB in the browser on this device. They are not uploaded to GitHub. Clearing site data or uninstalling may erase local records, so export backups regularly. There is no account, cloud sync, or multi-device sharing in this version.
+
+## Important limitations
+- Overs displayed in the dashboard are a simple count conversion from all recorded deliveries, not legal match overs. Wides/no-balls and session type are not yet accounted for in over calculations.
+- Current quick tracker uses manual input. It does not automatically detect ball landing, spin, speed, trajectory, shot or fielding.
+- The detailed coordinate fields, pitch maps, target cone mode, batter/shot tracking, field snapshots, media library, replay, charts, voice and AI coach are planned next modules. The data structure already includes versioning and space for their later fields, but they are not implemented in this release.
+- Voice transcription offline is browser-dependent; future versions should save audio locally and transcribe only when supported/online.
+- Never put an AI API key in this public frontend repository. Direct AI calls need a secure backend.
+
+## Next build stages
+1. Pitch map + intended target vs actual bounce point + solo cone practice.
+2. Bowling analytics and variation comparisons.
+3. Field placement, batter profile, shot tracking and over replay.
+4. Media/voice notes, visualisations and session reports.
+5. AI coach prompt builder and optional secure online analysis.
+6. Cloud accounts, sync and coach/multi-player features.
