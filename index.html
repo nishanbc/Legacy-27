@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="LEGACY 27 personal cricket performance tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>LEGACY 27 | Cricket Performance</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="LEGACY 27 home"><span class="brand-mark">27</span><span>LEGACY <b>27</b><small>CRICKET PERFORMANCE</small></span></a>
+    <button id="modeToggle" class="mode-toggle" type="button" aria-pressed="false" aria-label="Switch to Analysis Mode">SWITCH TO ANALYSIS</button>
+  </header>
+
+  <main>
+    <section id="dashboard" class="screen active">
+      <div class="welcome">
+        <div><p class="eyebrow">PERSONAL PERFORMANCE SYSTEM</p><h1>Build your <em>legacy.</em></h1><p class="muted">Your training. Your data. Your progress.</p></div>
+        <div class="status"><i></i> OFFLINE-READY</div>
+      </div>
+      <div class="mode-summary" id="modeSummary" aria-live="polite">
+        <div><span class="mode-summary-label">CURRENT WORKSPACE</span><strong id="modeSummaryTitle">Ground Mode</strong><small id="modeSummaryText">Fast recording for live practice. Detailed analysis stays available when you switch modes.</small></div>
+        <span class="mode-summary-mark" id="modeSummaryMark">● LIVE</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>SESSIONS</span><strong id="statSessions">0</strong><small>Recorded sessions</small></article>
+        <article class="stat-card"><span>DELIVERIES</span><strong id="statBalls">0</strong><small>Tracked balls</small></article>
+        <article class="stat-card"><span>OVERS</span><strong id="statOvers">0.0</strong><small>Based on recorded balls</small></article>
+      </div>
+      <div class="section-head"><div><p class="eyebrow">QUICK ACCESS</p><h2>Training centre</h2></div></div>
+      <div class="action-grid">
+        <button class="action-card primary" data-screen="session"><span class="action-icon">＋</span><b>New session</b><small>Start a training record</small></button>
+        <button class="action-card" data-screen="tracker"><span class="action-icon">◎</span><b>Delivery tracker</b><small>Record every ball</small></button>
+        <button class="action-card" data-screen="history"><span class="action-icon">▤</span><b>Session history</b><small>Review saved sessions</small></button>
+        <button class="action-card" data-screen="backup"><span class="action-icon">↗</span><b>Backup & data</b><small>Export or restore records</small></button>
+      </div>
+      <div class="panel">
+        <div class="section-head"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent sessions</h2></div><button class="text-button" data-screen="history">View all</button></div>
+        <div id="recentSessions" class="empty-state">No sessions yet. Start your first training session.</div>
+      </div>
+      <p class="build-note">VERSION 1 FOUNDATION · LOCAL DATA ON THIS DEVICE</p>
+    </section>
+
+    <section id="session" class="screen">
+      <button class="back-button" data-screen="dashboard">← Dashboard</button>
+      <p class="eyebrow">TRAINING RECORD</p><h1>New session</h1>
+      <form id="sessionForm" class="panel form-panel">
+        <label>Session name<input id="sessionName" maxlength="60" placeholder="e.g. Leg-spin control session" required></label>
+        <div class="form-row">
+          <label>Practice type<select id="practiceType"><option>Solo bowling</option><option>Bowling nets</option><option>Batting practice</option><option>Fielding</option><option>Match simulation</option><option>Fitness</option><option>Recovery</option></select></label>
+          <label>Surface<select id="surface"><option>Cement</option><option>Turf</option><option>Matting</option><option>Other</option></select></label>
+        </div>
+        <label>Session focus<input id="sessionFocus" placeholder="e.g. googly accuracy and flight"></label>
+        <label>Readiness<select id="readiness"><option value="">Not recorded</option><option>Fresh</option><option>Normal</option><option>Tired</option></select></label>
+        <label>Notes<textarea id="sessionNotes" rows="3" placeholder="Warm-up, conditions, observations..."></textarea></label>
+        <button class="primary-button" type="submit">Create session</button>
+      </form>
+    </section>
+
+    <section id="tracker" class="screen">
+      <button class="back-button" data-screen="dashboard">← Dashboard</button>
+      <p class="eyebrow" id="trackerModeEyebrow">GROUND MODE · QUICK ENTRY</p><h1>Delivery tracker</h1>
+      <div class="active-session panel">
+        <span class="muted">ACTIVE SESSION</span><strong id="activeSessionName">No active session</strong>
+        <select id="sessionPicker" aria-label="Choose active session"><option value="">Select a session</option></select>
+        <button class="secondary-button analysis-only" type="button" data-screen="pitchlab">◎ Open Pitch Intelligence</button>
+      </div>
+      <div class="panel tracker-panel">
+        <div class="tracker-heading"><div><p class="eyebrow">01 / DELIVERY TYPE</p><h2>What did you bowl?</h2></div><span id="ballCounter" class="counter">0 balls</span></div>
+        <div class="choice-grid" id="deliveryTypes">
+          <button class="choice selected" data-type="Leg-break">Leg-break</button><button class="choice" data-type="Googly">Googly</button>
+          <button class="choice" data-type="Top-spinner">Top-spinner</button><button class="choice" data-type="Slider">Slider</button>
+          <button class="choice" data-type="Flipper">Flipper</button><button class="choice" data-type="Other">Other</button>
+        </div>
+        <div class="tracker-heading"><div><p class="eyebrow">02 / RESULT</p><h2>What happened?</h2></div></div>
+        <div class="choice-grid result-grid" id="results">
+          <button class="choice selected" data-result="Dot">Dot</button><button class="choice" data-result="1">1 run</button>
+          <button class="choice" data-result="2">2 runs</button><button class="choice" data-result="3">3 runs</button>
+          <button class="choice" data-result="4">Four</button><button class="choice" data-result="6">Six</button>
+          <button class="choice" data-result="Wicket">Wicket</button><button class="choice" data-result="Wide">Wide</button>
+          <button class="choice" data-result="No-ball">No-ball</button>
+        </div>
+        <div class="tracker-heading"><div><p class="eyebrow">03 / QUALITY TAGS</p><h2>Quick observations</h2></div></div>
+        <div class="tag-grid" id="tags">
+          <button class="tag" data-tag="Good length">Good length</button><button class="tag" data-tag="Full">Full</button>
+          <button class="tag" data-tag="Short">Short</button><button class="tag" data-tag="Too wide">Too wide</button>
+          <button class="tag" data-tag="Good flight">Good flight</button><button class="tag" data-tag="Too flat">Too flat</button>
+          <button class="tag" data-tag="Turned sharply">Sharp turn</button><button class="tag" data-tag="Beat bat">Beat bat</button>
+        </div>
+        <details class="advanced-fields analysis-only">
+          <summary>Detailed record (optional)</summary>
+          <div class="form-row"><label>Intended line<select id="intendedLine"><option value="">Not recorded</option><option>Outside off</option><option>Off stump</option><option>Middle</option><option>Leg stump</option><option>Outside leg</option></select></label>
+          <label>Length zone<select id="lengthZone"><option value="">Not recorded</option><option>Very full</option><option>Full</option><option>Good</option><option>Short</option><option>Very short</option></select></label></div>
+          <div class="form-row"><label>Turn direction<select id="turnDirection"><option value="">Not recorded</option><option>Leg-break direction</option><option>Googly direction</option><option>Straight</option><option>Unknown</option></select></label>
+          <label>Flight<select id="flight"><option value="">Not recorded</option><option>High</option><option>Normal</option><option>Flat</option></select></label></div>
+          <label>Delivery notes<textarea id="deliveryNotes" rows="2" placeholder="What did you notice?"></textarea></label>
+        </details>
+        <button id="saveDelivery" class="primary-button" type="button">＋ Save delivery</button>
+        <p id="saveFeedback" class="feedback" aria-live="polite"></p>
+        <p class="ground-hint ground-only">Quick capture is active. Switch to Analysis Mode after practice for detailed fields and Pitch Intelligence.</p>
+      </div>
+      <div class="panel"><div class="section-head"><div><p class="eyebrow">THIS SESSION</p><h2>Recent deliveries</h2></div><button id="undoDelivery" class="text-button">Undo last</button></div><div id="recentDeliveries" class="empty-state">No deliveries recorded yet.</div></div>
+    </section>
+
+    <section id="pitchlab" class="screen">
+      <button class="back-button" data-screen="tracker">← Delivery tracker</button>
+      <p class="eyebrow">VERSION 2 · BOWLING INTELLIGENCE</p><h1>Pitch <em>intelligence.</em></h1>
+      <p class="muted">Manually record intended target and actual bounce. This is not automatic ball tracking.</p>
+      <div class="panel">
+        <p class="eyebrow">PRACTICE CONTEXT</p><h2>What are you practising?</h2>
+        <div class="choice-grid" id="practiceContexts">
+          <button class="choice selected" data-context="Solo target">Solo target</button>
+          <button class="choice" data-context="Bowled to batter">To a batter</button>
+          <button class="choice" data-context="Match simulation">Match simulation</button>
+        </div>
+        <p class="muted">Solo target records remain distinguishable from batter and match practice.</p>
+      </div>
+      <div class="panel pitch-panel">
+        <div class="section-head"><div><p class="eyebrow">PITCH MAP</p><h2>Mark a location</h2></div><span id="pitchSessionLabel" class="counter">No session</span></div>
+        <div class="map-mode" id="mapModes">
+          <button class="map-mode-button active" data-mapmode="target">① Intended target</button>
+          <button class="map-mode-button" data-mapmode="actual">② Actual bounce</button>
+        </div>
+        <p id="mapInstruction" class="map-instruction">Tap the pitch to set your intended landing point.</p>
+        <div class="pitch-wrap">
+          <svg id="pitchSvg" viewBox="0 0 300 500" role="img" aria-label="Interactive top-down cricket pitch map">
+            <defs><pattern id="pitchGrass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#1a3829"/><path d="M0 7H14" stroke="#214331" stroke-width="1"/></pattern></defs>
+            <rect x="8" y="8" width="284" height="484" rx="16" fill="url(#pitchGrass)" stroke="#52765a" stroke-width="2"/>
+            <rect x="76" y="35" width="148" height="430" rx="5" fill="#b8a47b" stroke="#e0d0a8" stroke-width="2"/>
+            <rect x="119" y="35" width="62" height="430" fill="#c9b58a" opacity=".65"/>
+            <path d="M76 88H224 M76 412H224 M112 88H188 M112 412H188" stroke="#f6f0dd" stroke-width="2"/>
+            <path d="M119 35V465 M181 35V465" stroke="#e4d4ad" stroke-width="1" stroke-dasharray="4 5"/>
+            <g stroke="#f6f0dd" stroke-width="3"><path d="M136 88V76 M150 88V76 M164 88V76 M136 412V424 M150 412V424 M164 412V424"/></g>
+            <g fill="#e6e0cc" font-size="10" font-family="Arial"><text x="150" y="24" text-anchor="middle">BATTER END</text><text x="150" y="484" text-anchor="middle">BOWLER END</text></g>
+            <g id="targetMarker" visibility="hidden"><circle r="13" fill="#b8f36b" fill-opacity=".22" stroke="#b8f36b" stroke-width="3"/><path d="M-7 0H7 M0 -7V7" stroke="#e9ffd1" stroke-width="2"/></g>
+            <g id="actualMarker" visibility="hidden"><circle r="12" fill="#63c7ff" fill-opacity=".25" stroke="#63c7ff" stroke-width="3"/><circle r="3" fill="#e7f8ff"/></g>
+          </svg>
+        </div>
+        <div class="map-legend"><span><i class="legend-target"></i> Intended target</span><span><i class="legend-actual"></i> Actual bounce</span></div>
+        <div class="coordinate-readout"><div><small>INTENDED</small><b id="targetReadout">Not set</b></div><div><small>ACTUAL</small><b id="actualReadout">Not set</b></div></div>
+        <button id="clearMapPoints" class="text-button" type="button">Clear both points</button>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">SESSION ACCURACY</p><h2>Target performance</h2>
+        <div class="stats-grid pitch-stats">
+          <article class="stat-card"><span>RECORDED PAIRS</span><strong id="pairedCount">0</strong><small>Target + bounce point</small></article>
+          <article class="stat-card"><span>HIT RATE</span><strong id="hitRate">—</strong><small>Within map tolerance</small></article>
+          <article class="stat-card"><span>AVG. ERROR</span><strong id="avgError">—</strong><small>Normalized map distance</small></article>
+        </div>
+        <p class="muted tiny-note">A hit currently means within 8% of the map diagonal. This is an app-defined approximation, not an official cricket standard.</p>
+      </div>
+      <div class="panel"><p class="eyebrow">RECORDED DATA</p><h2>Mapped deliveries</h2><div id="mappedDeliveries" class="empty-state">No mapped deliveries in this session yet.</div></div>
+    </section>
+
+    <section id="history" class="screen">
+      <button class="back-button" data-screen="dashboard">← Dashboard</button>
+      <p class="eyebrow">YOUR TRAINING DATA</p><h1>Session history</h1>
+      <div id="allSessions" class="history-list empty-state">No saved sessions yet.</div>
+    </section>
+
+    <section id="backup" class="screen">
+      <button class="back-button" data-screen="dashboard">← Dashboard</button>
+      <p class="eyebrow">YOUR DATA BELONGS TO YOU</p><h1>Backup & data</h1>
+      <div class="panel">
+        <h2>Export records</h2><p class="muted">Save a backup regularly. Browser data can be lost if site storage is cleared or the app is removed.</p>
+        <button id="exportJson" class="primary-button">Download full JSON backup</button>
+        <button id="exportCsv" class="secondary-button">Export deliveries as CSV</button>
+      </div>
+      <div class="panel">
+        <h2>Restore backup</h2><p class="muted">Import a LEGACY 27 JSON backup. Imported records are added to this device.</p>
+        <label class="file-label">Choose JSON backup<input id="importFile" type="file" accept="application/json,.json"></label>
+        <p id="importFeedback" class="feedback" aria-live="polite"></p>
+      </div>
+      <div class="panel caution"><h2>Storage note</h2><p>This first version stores data on this device only. It does not sync to GitHub or another phone. Never treat GitHub Pages as a private database.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-screen="dashboard"><span>⌂</span>Home</button>
+    <button class="nav-item" data-screen="session"><span>＋</span>Session</button>
+    <button class="nav-item" data-screen="tracker"><span>◎</span>Track</button>
+    <button class="nav-item" data-screen="history"><span>▤</span>History</button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
